@@ -25,4 +25,6 @@ dist-ssr
 .env
 test.txt
 
+.env.local
+
 node_modules/

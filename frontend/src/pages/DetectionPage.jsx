@@ -5,6 +5,8 @@ import axios from "axios";
 import LoadingSpinner from "../components/LoadingSpinner";
 import { Scan, History } from "lucide-react";
 
+const apiUrl = import.meta.env.VITE_API_BASE_URL
+
 const DetectionPage = ({ onNavigate }) => {
   const [selectedFile, setSelectedFile] = useState(null);
   const [imagePreview, setImagePreview] = useState(null);
@@ -36,7 +38,7 @@ const DetectionPage = ({ onNavigate }) => {
     formData.append("file", selectedFile);
 
     try {
-      const response = await axios.post("http://localhost:8000/api/predict", formData);
+      const response = await axios.post(`${apiUrl}/api/predict`, formData);
       
       setAnalysisResult(response.data);
 

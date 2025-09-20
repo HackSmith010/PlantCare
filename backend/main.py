@@ -1,3 +1,5 @@
+# uvicorn main:app --reload --host 0.0.0.0
+
 import uvicorn
 import json
 import sqlite3
@@ -18,7 +20,7 @@ app = FastAPI(title="Plant Disease API")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://localhost:3000"],
+    allow_origins=["http://localhost:5173", "http://localhost:3000", "http://10.123.141.225:5173"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

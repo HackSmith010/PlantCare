@@ -3,6 +3,8 @@ import axios from "axios";
 import DiseaseCard from "../components/DiseaseCard";
 import { Search, X, Shield, FlaskConical, AlertTriangle } from "lucide-react";
 
+const apiUrl = import.meta.env.VITE_API_BASE_URL
+
 const DiseaseLibrary = () => {
   const [diseases, setDiseases] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
@@ -15,7 +17,7 @@ const DiseaseLibrary = () => {
       setIsLoading(true);
       setError(null);
       try {
-        const response = await axios.get(`http://localhost:8000/api/library`, {
+        const response = await axios.get(`${apiUrl}/api/library`, {
           params: { q: searchTerm || undefined }, 
         });
         setDiseases(response.data);
@@ -113,7 +115,7 @@ const DiseaseLibrary = () => {
                 {selectedDisease.image_url && (
                   <div className="mb-6">
                     <img
-                      src={`http://localhost:8000/images/${selectedDisease.image_url}`}
+                      src={`${apiUrl}/images/${selectedDisease.image_url}`}
                       alt={`Image of ${selectedDisease.disease_name}`}
                       className="w-full h-64 object-cover rounded-lg"
                     />

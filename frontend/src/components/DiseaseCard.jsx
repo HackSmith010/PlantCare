@@ -1,6 +1,7 @@
 import React from "react";
 import { ArrowRight } from "lucide-react";
 
+const apiUrl = import.meta.env.VITE_API_BASE_URL
 const DiseaseCard = ({ disease, onClick }) => {
   return (
     <div
@@ -10,7 +11,7 @@ const DiseaseCard = ({ disease, onClick }) => {
       <div className="relative h-48 overflow-hidden">
         {disease.image_url ? (
           <img
-            src={`http://localhost:8000/images/${disease.image_url}`}
+            src={`${apiUrl}/images/${disease.image_url}`}
             alt={`Image of ${disease.disease_name}`}
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
           />
