@@ -1,0 +1,18 @@
+[project]
+name = "backend"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.116.1",
+    "keras>=3.11.3",
+    "matplotlib>=3.10.6",
+    "numpy>=2.2.6",
+    "opencv-python>=4.11.0.86",
+    "pillow>=11.3.0",
+    "python-multipart>=0.0.20",
+    "scikit-learn>=1.7.2",
+    "tensorflow>=2.20.0",
+    "uvicorn[standard]>=0.35.0",
+]
