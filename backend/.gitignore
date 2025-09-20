@@ -12,3 +12,4 @@ wheels/
 data/
 models/
 disease_library.db
+.idea
